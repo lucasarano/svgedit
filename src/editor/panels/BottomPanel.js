@@ -37,12 +37,14 @@ class BottomPanel {
    */
   changeStrokeWidth (e) {
     let val = e.target.value
+    // The field gives text, so '0' has to be read as a number here.
     if (
-      val === 0 &&
+      parseFloat(val) === 0 &&
       this.editor.selectedElement &&
       ['line', 'polyline'].includes(this.editor.selectedElement.nodeName)
     ) {
       val = 1
+      e.target.value = val
     }
     this.editor.svgCanvas.setStrokeWidth(val)
   }

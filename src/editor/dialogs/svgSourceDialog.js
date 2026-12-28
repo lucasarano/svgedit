@@ -54,7 +54,8 @@ export class SeSvgSourceEditorDialog extends HTMLElement {
    * @returns {void}
    */
   attributeChangedCallback (name, oldValue, newValue) {
-    if (oldValue === newValue) return
+    // The text can differ from the attribute after an edit that was cancelled
+    if (oldValue === newValue && name !== 'value') return
     let node
     switch (name) {
       case 'dialog':

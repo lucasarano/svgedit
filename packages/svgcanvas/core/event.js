@@ -936,7 +936,8 @@ const mouseUpEvent = (evt) => {
           }
           // no change in position/size, so maybe we should move to pathedit
         } else {
-          t = evt.target
+          // The shape under the pointer can be inside the group or text that is selected
+          t = getSelectionTarget(svgCanvas.getMouseTarget(evt))
           if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
             svgCanvas.pathActions.select(selectedElements[0])
             // if it was a path

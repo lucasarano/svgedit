@@ -112,6 +112,7 @@
 - Fix: choosing another tool also leaves the add sub-path tool, so the next path is a new one and not added to the last.
 - Fix: clicking the Path tool or pressing P while adding a sub-path starts a separate path.
 - Fix: cut preview detects shared edges when CSS rotates a shape around its fill or stroke box.
+- Fix: Shift-click takes a group, a text with spans or a link around several shapes back out of the selection.
 - Fix: flipping a circle, ellipse or rectangle with a dashed outline also flips its dashes.
 - Fix: typing a new position for a mirrored image moves it the right way.
 - Fix: a failed image URL no longer deletes the selected shape, and a slow response no longer overwrites a newer image size.

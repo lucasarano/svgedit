@@ -106,6 +106,7 @@
 - Fix: clicking the Path tool or pressing P while adding a sub-path starts a separate path.
 - Fix: cut preview detects shared edges when CSS rotates a shape around its fill or stroke box.
 - Fix: flipping a circle, ellipse or rectangle with a dashed outline also flips its dashes.
+- Fix: moving a linked shape to another layer keeps its link, instead of leaving an empty link behind.
 - Fix: typing a new position for a mirrored image moves it the right way.
 - Fix: a failed image URL no longer deletes the selected shape, and a slow response no longer overwrites a newer image size.
 - Fix: flipping an image works again, and a mirrored image stays mirrored when it is moved.

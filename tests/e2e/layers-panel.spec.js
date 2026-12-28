@@ -53,6 +53,39 @@ test('keeps shapes and history unchanged until a layer move is confirmed', async
   expect(await undoCount()).toBe(initialUndoCount + 1)
 })
 
+test('keeps the link of a linked shape moved to another layer', async ({ page }) => {
+  await visitAndApproveStorage(page)
+  await setSvgSource(page, `<svg width="640" height="480" xmlns="http://www.w3.org/2000/svg">
+    <g class="layer"><title>Source</title>
+      <a id="link" href="https://example.org/">
+        <rect id="shape" x="100" y="100" width="140" height="70" fill="green"/>
+      </a>
+    </g>
+    <g class="layer"><title>Destination</title></g>
+  </svg>`)
+  await page.locator('div#sidepanel_handle').first().click()
+  await page.locator('#layerlist td.layername').getByText('Source', { exact: true }).click()
+  await page.locator('#shape').click()
+  await page.locator('#selLayerNames select').selectOption('Destination')
+  await page.locator('se-elix-alert-dialog').getByRole('button', { name: 'Ok', exact: true }).click()
+
+  const layerOf = page.locator('#link').locator('..').locator('title')
+  await expect(layerOf).toHaveText('Destination')
+  await expect(page.locator('#link > #shape')).toHaveCount(1)
+  await expect(page.locator('#svgcontent a')).toHaveCount(1)
+
+  await page.locator('#tool_undo').click()
+  await expect(layerOf).toHaveText('Source')
+  await expect(page.locator('#link > #shape')).toHaveCount(1)
+  await page.locator('#tool_redo').click()
+  await expect(layerOf).toHaveText('Destination')
+  const saved = await page.evaluate(() => window.svgEditor.svgCanvas.getSvgString())
+  await setSvgSource(page, saved)
+  await expect(layerOf).toHaveText('Destination')
+  await expect(page.locator('#link > #shape')).toHaveCount(1)
+  await expect(page.locator('#link')).toHaveAttribute('href', 'https://example.org/')
+})
+
 test.describe('Layers panel', () => {
   test.beforeEach(async ({ page }) => {
     await visitAndApproveStorage(page)

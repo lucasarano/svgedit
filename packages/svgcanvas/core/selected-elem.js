@@ -692,7 +692,7 @@ const _getNormalDistances = (type, selectedElements, bboxes, minx, maxx, miny, m
 
 // Selection exposes the shape inside a single-object hyperlink. Copy and
 // Cut must agree on the object, including formatted links and edit context.
-const linkedObject = (canvas, element) => {
+export const linkedObject = (canvas, element) => {
   const parent = element.parentNode
   if (parent?.localName !== 'a' || parent === canvas.getCurrentGroup()) return element
   const single = Array.from(parent.children).every(child =>

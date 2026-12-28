@@ -94,6 +94,26 @@ test.describe('Text tools', () => {
     await expect(word).toHaveText('Blue Sky')
   })
 
+  for (const word of ['Grüße', 'Мир', 'नमस्ते']) {
+    test(`double-clicking ${word} while editing selects the whole word`, async ({ page }) => {
+      await setSvgSource(page, `<svg width="360" height="240" xmlns="http://www.w3.org/2000/svg">
+        <text id="word" x="50" y="100" font-size="34">${word} end</text>
+      </svg>`)
+      await page.locator('#word').dblclick()
+      const { x, y } = await page.locator('#word').evaluate(text => {
+        const box = text.getExtentOfChar(1)
+        const { x, y } = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(text.getScreenCTM())
+        return { x, y }
+      })
+      // The editor ignores a second double click right after the first one
+      await expect(async () => {
+        await page.mouse.dblclick(x, y)
+        expect(await page.locator('#text').evaluate(input =>
+          input.value.slice(input.selectionStart, input.selectionEnd))).toBe(word)
+      }).toPass({ timeout: 5000 })
+    })
+  }
+
   test.describe('after editing a text', () => {
     const openText = async (page, attributes = '') => {
       await setSvgSource(page, `<svg width="640" height="480" xmlns="http://www.w3.org/2000/svg">

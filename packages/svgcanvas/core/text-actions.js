@@ -421,8 +421,9 @@ class TextActions {
 
     const index = this.#getIndexFromPoint(pt.x, pt.y)
     const str = getTextValue(this.#curtext)
-    const first = str.slice(0, index).replace(/[a-z\d]+$/i, '').length
-    const m = str.slice(index).match(/^[a-z\d]+/i)
+    // Letters and digits of any script, with their accents
+    const first = str.slice(0, index).replace(/[\p{L}\p{M}\p{N}]+$/u, '').length
+    const m = str.slice(index).match(/^[\p{L}\p{M}\p{N}]+/u)
     const last = (m ? m[0].length : 0) + index
     this.#setSelection(first, last)
 

@@ -137,6 +137,7 @@
 - Fix: moving or flipping a shape keeps its gradient in place on it when the gradient has `gradientUnits="userSpaceOnUse"` or comes from a group or style sheet.
 - Fix: flipping a shape also flips a pattern or picture fill that is measured in fractions of the shape.
 - Fix: ungrouping artwork or unlinking a symbol keeps the hyperlink around it.
+- Fix: the arrow keys and buttons of the position fields go below 1, so a shape can be stepped to 0 or a negative position.
 - Fix: removing the link from an instance of a symbol keeps the instance.
 - Fix: unlinking a symbol with a `viewBox` keeps the size and place of the artwork.
 - Fix: unlinking a symbol keeps the size of artwork in percentages and of symbols without a size inside it.

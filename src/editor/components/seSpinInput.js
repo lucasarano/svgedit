@@ -47,7 +47,7 @@ template.innerHTML = `
   <div>
   <img alt="icon" width="24" height="24" aria-labelledby="label" />
   <span id="label">label</span>
-  <elix-number-spin-box min="1" step="1"></elix-number-spin-box>
+  <elix-number-spin-box step="1"></elix-number-spin-box>
   </div>
 `
 

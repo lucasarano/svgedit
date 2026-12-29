@@ -46,6 +46,21 @@ for (const [name, markup] of [
   })
 }
 
+test('the arrows move a shape across the left edge of the page and back', async ({ page }) => {
+  await open(page, '<rect id="shape" x="1" y="30" width="50" height="50"/>')
+  await select(page)
+  const x = page.locator('#selected_x input')
+  await x.press('ArrowDown')
+  await x.press('ArrowDown')
+  await expect(page.locator('#shape')).toHaveAttribute('x', '-1')
+  await page.locator('#selected_x').locator('#downButton').click()
+  await expect(page.locator('#shape')).toHaveAttribute('x', '-2')
+  await x.fill('-20')
+  await x.press('Enter')
+  await x.press('ArrowUp')
+  await expect(page.locator('#shape')).toHaveAttribute('x', '-19')
+})
+
 test('the position fields convert percentages and units when the unit is not px', async ({ page }) => {
   await open(page, `<rect id="shape" x="10%" y="1in" width="50" height="50"/>
     <text id="words" x="96 120" y="48">Hi</text>`)
